@@ -375,9 +375,9 @@ const portfolioData = {
   },
 
   socialLinks: [
-    { key: "linkedin", name: "LinkedIn", url: "", icon: "linkedin" },     // Placeholder
-    { key: "github", name: "GitHub", url: "", icon: "github" },           // Placeholder
-    { key: "leetcode", name: "LeetCode", url: "", icon: "leetcode" },     // Placeholder
+    { key: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/in/satwika-vemuluri-456903399?utm_source=share_via&utm_content=profile&utm_medium=member_android", icon: "linkedin" },
+    { key: "github", name: "GitHub", url: "https://github.com/satwikavemuluri62-svg", icon: "github" },
+    { key: "leetcode", name: "LeetCode", url: "https://leetcode.com/u/25A31A42A5/", icon: "leetcode" },
     { key: "hackerrank", name: "HackerRank", url: "", icon: "hackerrank" } // Placeholder
   ],
 
