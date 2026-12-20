@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Portfolio of Sri Lakshmi Sathwika Vemuluri — Computer Science and Engineering (CSM) student passionate about Artificial Intelligence, programming, and software development.">
+  <meta name="theme-color" content="#0B1020">
+  <title>Sathwika | Developer Portfolio</title>
+
+  <!-- Premium Typography (with graceful system fallbacks if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Animated Background Layer -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb--purple"></div>
+    <div class="bg-orb bg-orb--blue"></div>
+    <div class="bg-orb bg-orb--lavender"></div>
+    <div class="bg-orb bg-orb--deep"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- Custom Smoky Cursor (Desktop fine-pointer only) -->
+  <canvas class="smoke-cursor-canvas" id="smokeCursorCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- SECTION 1: STICKY GLASS NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container glass-nav">
+      <a href="#home" class="brand" aria-label="Go to top — Sathwika Portfolio">
+        <span class="brand-logo" id="navLogo">SV</span>
+        <span class="brand-name" id="navName">Sathwika</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-list" id="navList">
+          <li><a href="#home" class="nav-link is-active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list" id="mobileNavList">
+          <li><a href="#home" class="mobile-nav-link is-active" data-section="home">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#education" class="mobile-nav-link" data-section="education">Education</a></li>
+          <li><a href="#achievements" class="mobile-nav-link" data-section="achievements">Achievements</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 2: HERO / INTRODUCTION -->
+    <section id="home" class="section hero">
+      <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span id="heroBadge"></span>
+          </div>
+
+          <h1 class="hero-title reveal" id="heroHeadline"></h1>
+
+          <div class="hero-identity reveal">
+            <p class="hero-name" id="heroFullName"></p>
+            <p class="hero-role-line" aria-live="polite">
+              <span class="role-prefix" aria-hidden="true">&gt;_</span>
+              <span class="hero-role" id="typedRole"></span>
+              <span class="typing-cursor" aria-hidden="true"></span>
+            </p>
+          </div>
+
+          <p class="hero-description reveal" id="heroDescription"></p>
+
+          <div class="hero-actions reveal" id="heroActions"></div>
+
+          <div class="hero-meta reveal" id="heroMeta"></div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Profile visual">
+          <div class="profile-stage" id="profileStage">
+            <!-- Outer glowing & orbital rings -->
+            <div class="orbit-glow" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring--outer" aria-hidden="true">
+              <span class="orbit-node orbit-node--cyan"></span>
+            </div>
+            <div class="orbit-ring orbit-ring--middle" aria-hidden="true">
+              <span class="orbit-node orbit-node--purple"></span>
+            </div>
+
+            <!-- Abstract geometric SVG developer illustration backdrop -->
+            <svg class="hero-abstract-svg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="heroArcGrad" x1="40" y1="60" x2="380" y2="360" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.65" />
+                  <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+              <circle cx="210" cy="210" r="190" stroke="url(#heroArcGrad)" stroke-width="1" stroke-dasharray="6 10" />
+              <ellipse cx="210" cy="210" rx="176" ry="74" transform="rotate(-28 210 210)" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.2" />
+              <ellipse cx="210" cy="210" rx="176" ry="74" transform="rotate(28 210 210)" stroke="#8B5CF6" stroke-opacity="0.25" stroke-width="1.2" />
+            </svg>
+
+            <!-- Central circular glass frame -->
+            <div class="profile-frame glass-card" id="profileFrame">
+              <!-- Populated dynamically with either editable image or elegant initials visual -->
+            </div>
+
+            <!-- Floating tech glass badges -->
+            <div class="floating-icons" id="floatingIcons" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle scroll indicator -->
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-mouse">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span class="scroll-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- SECTION 3: ABOUT ME -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / About</span>
+          <h2 class="section-title" id="aboutHeading"></h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-bio glass-card reveal" id="aboutBio"></div>
+
+          <div class="about-pillars" id="aboutPillars"></div>
+        </div>
+
+        <div class="stats-grid" id="aboutStats"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TECHNICAL SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Skills</span>
+          <h2 class="section-title" id="skillsHeading"></h2>
+          <p class="section-subtitle" id="skillsSubtitle"></p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow">03 / Projects</span>
+            <h2 class="section-title" id="projectsHeading"></h2>
+            <p class="section-subtitle" id="projectsSubtitle"></p>
+          </div>
+
+          <div class="project-filters" role="tablist" aria-label="Filter projects by status" id="projectFilters">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+            <button type="button" class="filter-btn" data-filter="in-development" role="tab" aria-selected="false">In Development</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Education</span>
+          <h2 class="section-title" id="educationHeading"></h2>
+          <p class="section-subtitle" id="educationSubtitle"></p>
+        </div>
+
+        <div class="timeline" id="educationTimeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+          <div class="timeline-items" id="timelineItems"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CERTIFICATIONS & AI LEARNING -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / Certifications &amp; AI Learning</span>
+          <h2 class="section-title" id="certificationsHeading"></h2>
+          <p class="section-subtitle" id="certificationsSubtitle"></p>
+        </div>
+
+        <div class="certifications-grid" id="certificationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: ACHIEVEMENTS & PARTICIPATION -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 / Achievements</span>
+          <h2 class="section-title" id="achievementsHeading"></h2>
+          <p class="section-subtitle" id="achievementsSubtitle"></p>
+        </div>
+
+        <div class="achievements-grid" id="achievementsGrid"></div>
+        <div class="participation-wrap" id="participationWrap"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: CONTACT ME -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">07 / Contact</span>
+          <h2 class="section-title" id="contactHeading"></h2>
+          <p class="section-subtitle" id="contactSubtitle"></p>
+        </div>
+
+        <div class="contact-card glass-card reveal" id="contactCard"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 10: FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo brand-logo--sm" id="footerLogo">SV</span>
+        <p class="footer-credit" id="footerCredit"></p>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-socials" id="footerSocials" aria-label="Social links"></div>
+        <p class="footer-copy" id="footerCopy"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button with Scroll Progress Ring -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="progress-ring__track" cx="24" cy="24" r="21" />
+      <circle class="progress-ring__fill" id="progressRingFill" cx="24" cy="24" r="21" />
+    </svg>
+    <svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Interactive Project Details Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-panel glass-card" role="document">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Portfolio Data & Interactions -->
+  <script src="script.js"></script>
+</body>
+</html>
