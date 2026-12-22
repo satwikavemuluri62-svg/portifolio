@@ -41,6 +41,8 @@ const portfolioData = {
     // Place your PDF in the same project folder as "resume.pdf"
     resumeUrl: "resume.pdf",
     resumeFileName: "Sri_Lakshmi_Sathwika_Vemuluri_Resume.pdf",
+    resumeSummary:
+      "Motivated second-year B.Tech student in Computer Science and Engineering (CSM), interested in artificial intelligence and software development. Building programming and AI skills through projects, online learning, and technical activities, with an eagerness to contribute to real-world solutions.",
     metaHighlights: [
       { icon: "mapPin", label: "Andhra Pradesh, India" },
       { icon: "graduation", label: "B.Tech CSE (CSM) · 2025–2029" }
@@ -427,6 +429,7 @@ const ICONS = {
   copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
   check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
   external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+  fileText: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>`,
   info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
   linkedin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>`,
   leetcode: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-7 7 7 7"/><path d="M11 12h9"/><path d="M15.5 3.5 18 6"/></svg>`,
@@ -588,7 +591,7 @@ function renderHero() {
       <span>Explore My Work</span>
       ${getIcon("arrowRight")}
     </a>
-    <a href="${escapeHTML(personal.resumeUrl)}" download="${escapeHTML(personal.resumeFileName)}" class="btn btn--glass" id="resumeBtn">
+    <a href="${escapeHTML(personal.resumeUrl)}" download="${escapeHTML(personal.resumeFileName)}" class="btn btn--glass js-download-resume" id="resumeBtn">
       ${getIcon("download")}
       <span>Download Resume</span>
     </a>
@@ -599,16 +602,23 @@ function renderHero() {
   `;
 
   // Hero Meta Strip
-  document.getElementById("heroMeta").innerHTML = personal.metaHighlights
-    .map(
-      (item) => `
-        <span class="hero-meta-item">
-          ${getIcon(item.icon)}
-          <span>${escapeHTML(item.label)}</span>
-        </span>
-      `
-    )
-    .join("");
+  document.getElementById("heroMeta").innerHTML =
+    personal.metaHighlights
+      .map(
+        (item) => `
+          <span class="hero-meta-item">
+            ${getIcon(item.icon)}
+            <span>${escapeHTML(item.label)}</span>
+          </span>
+        `
+      )
+      .join("") +
+    `
+      <button type="button" class="hero-meta-item hero-meta-action" data-open-resume="true" aria-label="Preview resume">
+        ${getIcon("fileText")}
+        <span>Preview Resume</span>
+      </button>
+    `;
 
   // Profile Visual (Image if provided, otherwise elegant initials-based visual)
   const profileFrame = document.getElementById("profileFrame");
@@ -1019,6 +1029,28 @@ function renderContact() {
         <div class="contact-row__info">
           <span class="contact-row__label">Location</span>
           <span class="contact-row__value">${escapeHTML(contact.location)}</span>
+        </div>
+      </div>
+
+      <div class="contact-row contact-row--resume">
+        <div class="contact-row__icon">${getIcon("fileText")}</div>
+        <div class="contact-row__info">
+          <span class="contact-row__label">Resume</span>
+          <span class="contact-row__value">${escapeHTML(portfolioData.personal.resumeFileName)}</span>
+        </div>
+        <div class="contact-resume-actions">
+          <button type="button" class="resume-chip-btn" data-open-resume="true" aria-label="Preview resume">
+            <span>View</span>
+          </button>
+          <a
+            href="${escapeHTML(portfolioData.personal.resumeUrl)}"
+            download="${escapeHTML(portfolioData.personal.resumeFileName)}"
+            class="copy-btn js-download-resume"
+            aria-label="Download resume PDF"
+            title="Download Resume PDF"
+          >
+            ${getIcon("download")}
+          </a>
         </div>
       </div>
     </div>
@@ -1517,10 +1549,11 @@ function initContactActions() {
     });
   }
 
-  // Only check for resume.pdf via HEAD when served over HTTP(S) to avoid CORS errors on file://
-  const resumeBtn = document.getElementById("resumeBtn");
-  if (resumeBtn && window.location.protocol.startsWith("http")) {
-    resumeBtn.addEventListener("click", async (event) => {
+  // Check for resume.pdf via HEAD when served over HTTP(S) (delegated for lazy modal buttons too)
+  if (window.location.protocol.startsWith("http")) {
+    document.addEventListener("click", async (event) => {
+      const btn = event.target.closest(".js-download-resume");
+      if (!btn) return;
       const url = portfolioData.personal.resumeUrl;
       if (!url || /^https?:\/\//i.test(url)) return;
       event.preventDefault();
@@ -1540,6 +1573,282 @@ function initContactActions() {
         showToast(`Add your PDF as "${url}" in the project folder to enable download.`, "info");
       }
     });
+  }
+}
+
+/* 6b. Interactive Theme-Matched Resume Preview Modal */
+function buildResumeSheetHTML() {
+  const { personal, contact, socialLinks, education, skills, projects, certifications, achievements } = portfolioData;
+
+  const profilePills = socialLinks
+    .filter((s) => isValidUrl(s.url))
+    .map(
+      (s) => `
+        <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" class="rs-pill">
+          ${getIcon(s.icon)}
+          <span>${escapeHTML(s.name)}</span>
+        </a>
+      `
+    )
+    .join("");
+
+  const eduRows = education.items
+    .map(
+      (item) => `
+        <div class="rs-edu-row">
+          <div>
+            <div class="rs-edu-school">${escapeHTML(item.institution)}</div>
+            <div class="rs-edu-degree">${escapeHTML(item.degree)}</div>
+          </div>
+          <div class="rs-edu-right">
+            <span class="rs-period">${escapeHTML(item.period)}</span>
+            <span class="rs-score">${escapeHTML(item.score)}</span>
+          </div>
+        </div>
+      `
+    )
+    .join("");
+
+  const skillBlocks = skills.categories
+    .map(
+      (cat) => `
+        <div class="rs-skill-box">
+          <div class="rs-skill-title">${escapeHTML(cat.title)}</div>
+          <div class="rs-skill-pills">
+            ${cat.items.map((it) => `<span class="rs-chip">${escapeHTML(it.name)}</span>`).join("")}
+          </div>
+        </div>
+      `
+    )
+    .join("");
+
+  const projectBlocks = projects.items
+    .map(
+      (proj) => `
+        <article class="rs-project ${proj.status === "in-development" ? "rs-project--concept" : ""}">
+          <div class="rs-project-head">
+            <h4 class="rs-project-title">${escapeHTML(proj.title)}</h4>
+            <span class="rs-project-meta">${escapeHTML(
+              proj.status === "completed" ? proj.technologies.join(", ") : proj.category
+            )}</span>
+          </div>
+          <ul class="rs-bullets">
+            ${proj.highlights.map((pt) => `<li>${escapeHTML(pt)}</li>`).join("")}
+          </ul>
+        </article>
+      `
+    )
+    .join("");
+
+  const certRows = certifications.items
+    .map(
+      (cert) => `
+        <li class="rs-cert-row">
+          <span class="rs-cert-title">
+            ${escapeHTML(cert.title)}${
+              cert.highlight ? ` <span class="rs-gold-tag">${escapeHTML(cert.highlight)}</span>` : ""
+            }
+          </span>
+          ${
+            cert.issuer || cert.date
+              ? `<span class="rs-cert-meta">${escapeHTML(
+                  [cert.issuer, cert.date].filter(Boolean).join(" · ")
+                )}</span>`
+              : ""
+          }
+        </li>
+      `
+    )
+    .join("");
+
+  const achieveBullets = achievements.items
+    .map((item) => `<li>${escapeHTML(item.description)}</li>`)
+    .join("");
+
+  return `
+    <div class="resume-modal-header">
+      <div>
+        <span class="section-eyebrow">Curriculum Vitae</span>
+        <h3 class="modal-title" id="resumeModalTitle">Resume Preview</h3>
+      </div>
+      <div class="resume-modal-toolbar">
+        <a
+          href="${escapeHTML(personal.resumeUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--ghost btn--sm"
+        >
+          ${getIcon("external")}
+          <span>Open PDF</span>
+        </a>
+        <a
+          href="${escapeHTML(personal.resumeUrl)}"
+          download="${escapeHTML(personal.resumeFileName)}"
+          class="btn btn--primary btn--sm js-download-resume"
+        >
+          ${getIcon("download")}
+          <span>Download PDF</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resume-sheet">
+      <div class="rs-hero">
+        <div class="rs-hero-top">
+          <span class="rs-monogram">${escapeHTML(personal.logo)}</span>
+          <div>
+            <h4 class="rs-name">${escapeHTML(contact.name)}</h4>
+            <p class="rs-tagline">B.Tech Computer Science &amp; Engineering (CSM) · Aspiring AI Developer</p>
+          </div>
+        </div>
+        <div class="rs-contact-line">
+          <a href="tel:${escapeHTML(contact.phone.replace(/\s+/g, ""))}">${escapeHTML(contact.phone)}</a>
+          <span>•</span>
+          <a href="mailto:${escapeHTML(contact.email)}">${escapeHTML(contact.email)}</a>
+          <span>•</span>
+          <span>${escapeHTML(contact.location)}</span>
+        </div>
+        ${profilePills ? `<div class="rs-pills">${profilePills}</div>` : ""}
+      </div>
+
+      <div class="rs-body">
+        <section class="rs-section">
+          <h5 class="rs-section-title">Professional Summary</h5>
+          <p class="rs-summary">${escapeHTML(personal.resumeSummary)}</p>
+        </section>
+
+        <section class="rs-section">
+          <h5 class="rs-section-title">Education</h5>
+          <div class="rs-edu-list">${eduRows}</div>
+        </section>
+
+        <section class="rs-section">
+          <h5 class="rs-section-title">Technical Skills</h5>
+          <div class="rs-skills-grid">${skillBlocks}</div>
+        </section>
+
+        <section class="rs-section">
+          <h5 class="rs-section-title">Projects</h5>
+          <div class="rs-projects">${projectBlocks}</div>
+        </section>
+
+        <div class="rs-split">
+          <section class="rs-section">
+            <h5 class="rs-section-title">Certifications &amp; AI Learning</h5>
+            <ul class="rs-cert-list">${certRows}</ul>
+          </section>
+
+          <div class="rs-split-right">
+            <section class="rs-section">
+              <h5 class="rs-section-title">Participation</h5>
+              <div class="rs-participation">${escapeHTML(achievements.participation.description)}</div>
+            </section>
+
+            <section class="rs-section">
+              <h5 class="rs-section-title">Achievements</h5>
+              <ul class="rs-bullets rs-achieve-box">${achieveBullets}</ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function initResumeModal() {
+  const overlay = document.getElementById("resumeModal");
+  const content = document.getElementById("resumeModalContent");
+  const closeBtn = document.getElementById("resumeModalClose");
+  if (!overlay || !content || !closeBtn) return;
+
+  let rendered = false;
+  let resumeLastFocus = null;
+
+  function openResumeModal() {
+    if (!rendered) {
+      content.innerHTML = buildResumeSheetHTML();
+      rendered = true;
+    }
+    resumeLastFocus = document.activeElement;
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeResumeModal() {
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (resumeLastFocus && typeof resumeLastFocus.focus === "function") {
+      resumeLastFocus.focus();
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open-resume]");
+    if (trigger) {
+      openResumeModal();
+    }
+  });
+
+  closeBtn.addEventListener("click", closeResumeModal);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) closeResumeModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && overlay.classList.contains("is-open")) {
+      closeResumeModal();
+    }
+  });
+
+  // Swipe down to dismiss on mobile
+  const panel = overlay.querySelector(".modal-panel");
+  if (panel) {
+    let startY = null;
+    let deltaY = 0;
+
+    panel.addEventListener(
+      "touchstart",
+      (event) => {
+        if (window.innerWidth > 640 || panel.scrollTop > 0 || event.touches.length !== 1) {
+          startY = null;
+          return;
+        }
+        startY = event.touches[0].clientY;
+        deltaY = 0;
+        panel.classList.add("is-dragging");
+      },
+      { passive: true }
+    );
+
+    panel.addEventListener(
+      "touchmove",
+      (event) => {
+        if (startY === null || event.touches.length !== 1) return;
+        deltaY = Math.max(0, event.touches[0].clientY - startY);
+        if (deltaY > 0) {
+          panel.style.transform = `translateY(${deltaY}px)`;
+          overlay.style.opacity = String(Math.max(0.45, 1 - deltaY / 420));
+        }
+      },
+      { passive: true }
+    );
+
+    function finishDrag() {
+      if (startY === null) return;
+      panel.classList.remove("is-dragging");
+      panel.style.transform = "";
+      overlay.style.opacity = "";
+      if (deltaY > 90) {
+        closeResumeModal();
+      }
+      startY = null;
+      deltaY = 0;
+    }
+
+    panel.addEventListener("touchend", finishDrag, { passive: true });
+    panel.addEventListener("touchcancel", finishDrag, { passive: true });
   }
 }
 
@@ -1998,6 +2307,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveals();
   initProjectFilters();
   initProjectModal();
+  initResumeModal();
   initContactActions();
   initPointerEffects();
   initSmokeCursor();
